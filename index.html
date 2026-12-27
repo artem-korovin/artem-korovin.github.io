@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артем Коровин · AI Video Creator</title>
+<link rel="artifact-thumbnail" href="v/showreel.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--panel:#141418;--line:#26262d;--ink:#f4f1ea;--mute:#9e9ea8;--acc:#ff4d2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.num{font-family:Unbounded,"Golos Text",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(28px,3.3vw,44px);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,34px);font-weight:700;text-wrap:balance;margin-bottom:10px}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html[data-lang=ru] [lang=en]{display:none}
+html[data-lang=en] [lang=ru]{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(22px,3.2vw,42px)}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.rec{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+@media(prefers-reduced-motion:no-preference){.rec{animation:blink 1.6s steps(2,start) infinite}}
+@keyframes blink{to{visibility:hidden}}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 14px "Golos Text",sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;min-width:48px;min-height:38px;cursor:pointer;transition:.15s}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.78fr) minmax(0,.95fr);gap:clamp(18px,2.4vw,36px);align-items:stretch}
+.lead{display:flex;flex-direction:column;gap:18px}
+.lead .sub{color:var(--mute);font-size:16.5px;max-width:36em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px 18px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.num{font-size:clamp(24px,2.6vw,34px);font-weight:700;white-space:nowrap}
+.num.big{font-size:clamp(38px,5vw,62px);color:var(--acc)}
+.figs small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:4px}
+.figs .wide{grid-column:1/-1}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:.15s}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#140804}
+.btn.main:hover{filter:brightness(1.08)}
+.frame{position:relative;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16;align-self:start;width:100%}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.frame .tag{position:absolute;left:10px;bottom:10px;background:rgba(11,11,13,.76);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:5px 10px;font-size:12.5px}
+.curve{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.spec-list{display:grid;gap:10px;margin-top:4px}
+.spec-item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14.5px}
+.spec-item:last-child{border-bottom:0;padding-bottom:0}
+.spec-item span{color:var(--mute)}
+.spec-item b{color:var(--ink);font-weight:600;text-align:right}
+.analyst-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mute);font:600 13.5px "Golos Text",sans-serif;cursor:pointer;transition:.15s}
+.analyst-btn:hover{border-color:var(--acc);color:var(--ink)}
+.modal-bg{position:fixed;inset:0;background:rgba(5,5,7,.84);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-bg.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(680px,100%);display:flex;flex-direction:column;gap:14px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.modal-close:hover{border-color:var(--ink)}
+.fig{position:relative;height:260px;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Golos Text",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.alt{background:var(--panel)}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.pillar{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.pillar .idx{font-family:Unbounded,sans-serif;font-size:13px;color:var(--acc);font-weight:700}
+.pillar p{color:var(--mute);font-size:14.5px;line-height:1.5}
+.reel-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.reel-head p{color:var(--mute);max-width:44em}
+.nav{display:flex;gap:8px}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:hover{border-color:var(--ink)}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--line) transparent}
+.card{flex:0 0 clamp(250px,24vw,300px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.card .frame{border-radius:16px}
+.tc{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.card p{font-size:14.5px;color:var(--mute)}
+.card .res{color:var(--ink);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px}
+.step{padding:18px 16px 0 0;border-top:2px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.step:last-child::before{background:var(--acc)}
+.step h3{margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--mute)}
+.step .tools{color:var(--ink);font-size:13.5px;margin-top:8px;font-weight:500}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.alt .offer{background:var(--bg)}
+.offer{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.offer.hot{border-color:var(--acc)}
+.offer .num{font-size:clamp(22px,2.4vw,30px)}
+.offer p{color:var(--mute);font-size:14.5px}
+.terms{margin-top:16px;color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer p{color:var(--mute)}
+.contacts{display:grid;gap:6px;font-size:17px}
+.contacts a{font-weight:600;color:var(--acc);text-decoration:none}
+@media(max-width:1024px){.hero{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.lead{grid-column:1/-1}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}}
+@media(max-width:720px){.offers{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.frame.hero-v{max-width:340px;justify-self:center}.steps{grid-template-columns:minmax(0,1fr)}.step{padding-left:22px;border-top:0;border-left:2px solid var(--line);padding-top:0;padding-bottom:20px}.step::before{left:-7px;top:2px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div class="who"><span class="rec" aria-hidden="true"></span><span lang="ru">Артем Коровин · AI Video Creator</span><span lang="en">Artem Korovin · AI Video Creator</span></div>
+   <div class="lang" role="group" aria-label="Язык / Language">
+    <button id="b-ru" type="button" aria-pressed="true">RU</button>
+    <button id="b-en" type="button" aria-pressed="false">EN</button>
+   </div>
+  </div>
+
+  <div class="hero">
+   <div class="lead">
+    <h1 lang="ru">2 ИИ-ролика для вашего бизнеса за 2 500 ₽. Без съёмок, за 1-2 дня</h1>
+    <h1 lang="en">2 AI videos for your business for $30. No shoot, in 1-2 days</h1>
+    <p class="sub" lang="ru">Пришлите фото товара или идею. Придумаю сценарий, сгенерирую сцены, добавлю голос за кадром, титры и звук. Вы получите вертикальное видео для Reels, Shorts, TikTok или рекламы.</p>
+    <p class="sub" lang="en">Send a product photo or an idea. I write the script, generate the scenes, add voice-over, titles and sound. You get a vertical video for Reels, Shorts, TikTok or ads.</p>
+    <div class="cta">
+     <a class="btn main" href="https://t.me/Artem_Korovin05"><span lang="ru">Заказать ролик</span><span lang="en">Order a video</span></a>
+     <a class="btn" href="#price"><span lang="ru">Цены</span><span lang="en">Prices</span></a>
+     <a class="btn" href="#work"><span lang="ru">Смотреть работы</span><span lang="en">View portfolio</span></a>
+    </div>
+    <div class="figs">
+     <div class="wide"><div class="num big">192 000</div><small lang="ru">просмотров у ролика «Гречка» без рекламного бюджета, 641 новый подписчик</small><small lang="en">views on the "Buckwheat" Reel with no ad spend, 641 new followers</small></div>
+     <div><div class="num">85%</div><small lang="ru">ролика «Паспорта» в среднем досматривают (35 из 41 с)</small><small lang="en">avg watch time on V2 (35/41 s)</small></div>
+     <div><div class="num"><span lang="ru">11 600</span><span lang="en">11.6K</span></div><small lang="ru">раз поделились «Гречкой»</small><small lang="en">shares of "Buckwheat"</small></div>
+     <div><div class="num">25+</div><small lang="ru">готовых роликов (12+ с одним героем)</small><small lang="en">finished videos (12+ same hero)</small></div>
+    </div>
+   </div>
+
+   <div class="frame hero-v">
+    <video id="hv" src="v/showreel.mp4" poster="v/showreel.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Showreel 2026"></video>
+    <span class="tag" lang="ru">Showreel 2026 · 38 с · звук по клику</span><span class="tag" lang="en">Showreel 2026 · 38 s · tap for sound</span>
+   </div>
+
+   <div class="curve">
+    <h3 lang="ru">Что входит в 2 500 ₽</h3>
+    <h3 lang="en">What you get for $30</h3>
+    <div class="spec-list">
+     <div class="spec-item"><span lang="ru">Количество</span><span lang="en">Videos</span><b lang="ru">2 ролика</b><b lang="en">2 videos</b></div>
+     <div class="spec-item"><span lang="ru">Длина</span><span lang="en">Length</span><b lang="ru">до 15 секунд каждый</b><b lang="en">up to 15 s each</b></div>
+     <div class="spec-item"><span lang="ru">Формат</span><span lang="en">Format</span><b lang="ru">вертикальный, Full HD</b><b lang="en">vertical, Full HD</b></div>
+     <div class="spec-item"><span lang="ru">Звук</span><span lang="en">Sound</span><b lang="ru">голос, музыка, эффекты</b><b lang="en">voice, music, effects</b></div>
+     <div class="spec-item"><span lang="ru">Титры</span><span lang="en">Titles</span><b lang="ru">в стиле бренда</b><b lang="en">in your brand style</b></div>
+     <div class="spec-item"><span lang="ru">Правки</span><span lang="en">Revisions</span><b lang="ru">один круг в цене</b><b lang="en">one round included</b></div>
+     <div class="spec-item"><span lang="ru">Срок</span><span lang="en">Turnaround</span><b lang="ru">1-2 дня</b><b lang="en">1-2 days</b></div>
+    </div>
+    <button id="open-analyst" class="analyst-btn" type="button">
+     <span lang="ru">Как смотрели «Гречку» ↗</span>
+     <span lang="en">How viewers watched "Buckwheat" ↗</span>
+    </button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <div class="reel-head">
+   <div>
+    <h2 lang="ru">Избранные работы</h2><h2 lang="en">Selected work</h2>
+    <p lang="ru">Реклама товара, кино, инфоролики и серия с постоянным героем.</p>
+    <p lang="en">Product ads, cinema, explainers and a series with one recurring hero.</p>
+   </div>
+   <div class="nav"><button id="pv" type="button" aria-label="Назад">&#8592;</button><button id="nx" type="button" aria-label="Вперёд">&#8594;</button></div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Работы"></div>
+ </div>
+</section>
+
+<section class="band alt" id="price">
+ <div class="wrap">
+  <h2 lang="ru">Цены</h2><h2 lang="en">Prices</h2>
+  <div class="offers" id="offers"></div>
+  <p class="terms" lang="ru">Предоплата 100%. Срок 1-2 дня: считаю от оплаты и получения материалов. Сценарий согласуем до генерации, один круг правок в цене. Оплата в рублях или USDT.</p>
+  <p class="terms" lang="en">100% prepaid. 1-2 days from payment and receipt of your materials. We agree on the script before generation, one revision round included. Payment in USDT or RUB.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 lang="ru">Почему ролики не разваливаются на случайные кадры</h2>
+  <h2 lang="en">Why these videos hold together</h2>
+  <div class="pillars" id="pillars"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2 lang="ru">Как мы работаем</h2><h2 lang="en">How it works</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <h2 lang="ru">Заказать первый ролик</h2><h2 lang="en">Order your first video</h2>
+   <p lang="ru">Напишите, что продаёте, и приложите фото. Отвечу идеей ролика, вы решите, запускать ли его.</p>
+   <p lang="en">Tell me what you sell and attach a photo. I reply with a video idea, and you decide whether to go.</p>
+  </div>
+  <div class="contacts">
+   <a href="https://t.me/Artem_Korovin05">Telegram @Artem_Korovin05</a>
+   <div id="partner" hidden></div>
+   <span style="color:var(--mute)" lang="ru">Удалённо (комфортно работаю по МСК и EU/US)</span><span style="color:var(--mute)" lang="en">Remote · flexible across EU / US / MSK timezones</span>
+  </div>
+ </div>
+</footer>
+
+<div id="analyst-modal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Аналитика удержания">
+ <div class="modal">
+  <div class="modal-head">
+   <h3 lang="ru">Кривая удержания «Гречки» (52 с, Instagram Reels)</h3>
+   <h3 lang="en">"Buckwheat" retention curve (52 s, Instagram Reels)</h3>
+   <button id="close-analyst" class="modal-close" type="button" aria-label="Закрыть">&times;</button>
+  </div>
+  <div class="fig"><svg id="cv" role="img" aria-label="Retention curve"></svg></div>
+  <p style="color:var(--mute);font-size:14.5px" lang="ru">До конца досмотрели 44% зрителей, в среднем ролик смотрят 35 секунд из 52. 192 028 просмотров, 124 309 зрителей, 10,2 тыс. лайков, 2,1 тыс. сохранений. Статистика Instagram на 27.12.2026.</p>
+  <p style="color:var(--mute);font-size:14.5px" lang="en">44% of viewers watched to the end, average watch time is 35 of 52 seconds. 192,028 views, 124,309 viewers, 10.2K likes, 2.1K saves. Instagram Insights, 27 Dec 2026.</p>
+ </div>
+</div>
+
+<script>
+{
+// ВТОРОЙ КОНТАКТ: заполнить name и хотя бы одну ссылку, блок появится сам
+const partner={name:'',tg:'',kwork:''};
+const T=(ru,en)=>`<span lang="ru">${ru}</span><span lang="en">${en}</span>`;
+
+const pillars=[
+ ["01", "Сначала сюжет", "Story first", "До генерации у ролика есть сценарий и раскадровка. Вы видите идею и можете ее поменять, пока это ничего не стоит.", "Every video has a script and a storyboard before generation. You see the idea and can change it while it costs nothing."],
+ ["02", "Герой не меняется", "Same hero throughout", "Лицо, одежда и голос одни и те же во всех сценах и во всех роликах серии.", "Same face, clothes and voice in every scene and every episode."],
+ ["03", "Ваш товар узнаваем", "Your product stays yours", "Форму, цвет и рисунок сверяю с вашими фото. Кадры, где товар исказился, выбрасываю.", "I check shape, colour and print against your photos and drop any shot that distorts them."],
+ ["04", "Готово к публикации", "Ready to post", "Озвучка, музыка, звуки и титры уже внутри. Файл можно сразу выкладывать или ставить в рекламу.", "Voice, music, sound effects and titles are in. Post it or run it as an ad right away."]
+];
+document.getElementById('pillars').innerHTML=pillars.map(p=>`<div class="pillar"><div class="idx">${p[0]}</div><h3>${T(p[1],p[2])}</h3><p>${T(p[3],p[4])}</p></div>`).join('');
+
+const works=[
+ {id:'showreel',len:'0:38',ru:["Шоурил 2026", "Все лучшее за 38 секунд: реклама, кино, герои, мемы.", "Начните с него"],en:["Showreel 2026", "The best of my work in 38 seconds: ads, cinema, characters, memes.", "Start here"]},
+ {id:'prostokvashino',len:'0:16',ru:['Губки «Простоквашино»','Пробник контент-завода: сценарий, раскадровка, генерация, звук и монтаж за одну ночь.','Концепт, не официальная реклама бренда'],en:['Prostokvashino sponges','Content pipeline test: script, storyboard, generation, sound and edit in one night.','Concept, not an official brand ad']},
+ {id:'chestny_znak_2',len:'1:00',ru:["Честный знак", "Расследование на минуту: сложная тема с цифрами и документами, которую легко смотреть.", "Подойдет, если продукт надо объяснять"],en:["Chestny Znak", "A one-minute investigation: a complex topic with figures and documents, easy to watch.", "For products that need explaining"]},
+ {id:'grechka',len:'0:52',ru:["Гречка", "Герой объясняет, куда уходят деньги с каждой пачки в магазине.", "192 000 просмотров без рекламы"],en:["Buckwheat", "The hero explains where the money from every pack goes.", "192,000 views with no ad spend"]},
+ {id:'marketing',len:'0:24',ru:["Разбор бренда", "Крупные планы, быстрый монтаж, титры в ритм голосу.", "Концепт, бренд его не заказывал"],en:["Brand breakdown", "Close-ups, fast cuts, titles in rhythm with the voice.", "Concept, not commissioned by the brand"]},
+ {id:'pasporta',len:'0:41',ru:["1 100 сайтов с паспортами", "Сначала проблема, потом конкретные шаги для зрителя.", "В среднем смотрят 35 секунд из 41"],en:["1,100 passport sites", "The problem first, then clear steps for the viewer.", "Average watch time 35 of 41 s"]},
+ {id:'drone',len:'0:28',ru:["Кино без съемочной группы", "Ночь, дождь, машина, пролет камеры. Все сцены сгенерированы.", "Концепт, не заказ автобренда"],en:["Cinema without a crew", "Night, rain, a car, a camera fly-through. Every scene is generated.", "Concept, not a car brand order"]},
+ {id:'klyuchi',len:'0:33',ru:['Ключи','Инфоролик о том, из чего складывается цена новостройки: ведущий-персонаж, титры, документы в кадре.','Серия с постоянным героем'],en:['Keys','Explainer on what makes up the price of a new flat: recurring host, titles, on-screen documents.','Series with one recurring host']}
+];
+document.getElementById('reel').innerHTML=works.map((w,i)=>`<article class="card">
+ <div class="frame"><video data-id="${w.id}" src="v/${w.id}.mp4" poster="v/${w.id}.jpg" controls playsinline preload="none"></video></div>
+ <div class="tc"><span>${String(i+1).padStart(2,'0')} / ${String(works.length).padStart(2,'0')}</span><span>${w.len}</span></div>
+ <h3>${T(w.ru[0],w.en[0])}</h3><p>${T(w.ru[1],w.en[1])}</p><p class="res">${T(w.ru[2],w.en[2])}</p></article>`).join('');
+
+const steps=[
+ [["Фото и задача", "Photo and goal"], ["Присылаете фото товара и пару слов, кому продаете.", "You send product photos and a few words about your buyers."]],
+ [["Идея", "Idea"], ["Предлагаю сюжет. Нравится, оплачиваете и начинаем.", "I suggest a story. If you like it, you pay and we start."]],
+ [["Сценарий и раскадровка", "Script and storyboard"], ["Показываю, что будет в каждой сцене. Согласуем до генерации.", "You see what happens in each scene and approve it before generation."]],
+ [["Производство", "Production"], ["Мой контент-завод собирает сцены, голос, звук и монтаж. Брак отсеиваю сам.", "My content pipeline builds scenes, voice, sound and edit. I weed out the bad takes."]],
+ [["Готовые ролики", "Finished videos"], ["Через 1-2 дня получаете файлы. Один круг правок в цене.", "You get the files in 1-2 days. One revision round included."]]
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><h3>${T(s[0][0],s[0][1])}</h3><p>${T(s[1][0],s[1][1])}</p></div>`).join('');
+
+const offers=[
+ {hot:1,ru:['2 ИИ-ролика до 15 секунд','$30 · 2 500 ₽','Идея, сценарий, генерация сцен, голос за кадром, титры, звук и монтаж.'],en:['2 AI videos up to 15 seconds','$30','Idea, script, generated scenes, voice-over, titles, sound and edit.']},
+ {hot:0,ru:['Серия на потоке','по объёму','Один герой и стиль, новые сюжеты каждую неделю. Цену считаю после первых двух роликов.'],en:['Ongoing series','by volume','One hero and style, new stories every week. Priced after the first two videos.']},
+ {hot:0,ru:['Ручной монтаж','от 300 ₽','Простые склейки, ролик 1-2 минуты: от 300 ₽. С анимацией, титрами и музыкой, ролик до 60 секунд: 2 500 ₽.'],en:['Manual editing','from $4','Simple cuts, a 1-2 minute video: from $4. With animation, titles and music, up to 60 seconds: $30.']}
+];
+if(partner.name&&(partner.tg||partner.kwork)){
+ const box=document.getElementById('partner');box.hidden=false;box.style.cssText='display:flex;flex-direction:column;gap:6px;margin-top:10px';
+ const add=(tag,text,href)=>{const e=document.createElement(tag);e.textContent=text;if(href)e.href=href;box.append(e);};
+ add('span',partner.name);
+ if(partner.tg)add('a','Telegram @'+partner.tg,'https://t.me/'+partner.tg);
+ if(partner.kwork)add('a','Kwork',partner.kwork);
+}
+document.getElementById('offers').innerHTML=offers.map(o=>`<div class="offer${o.hot?' hot':''}"><h3>${T(o.ru[0],o.en[0])}</h3><div class="num">${T(o.ru[1],o.en[1])}</div><p>${T(o.ru[2],o.en[2])}</p></div>`).join('');
+
+const ret=[[0, 100], [3, 78], [6, 69], [10, 65], [15, 61], [20, 58], [30, 55], [40, 52], [48, 49], [52, 44]];
+const cv=document.getElementById('cv');
+const draw=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ const L=42,R=16,Tp=18,B=26,x=t=>L+t/52*(W-L-R),y=v=>Tp+(100-v)/100*(H-Tp-B);
+ const pts=ret.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`);
+ const area=`M${x(0)},${y(0)} L${pts.join(' L')} L${x(52)},${y(0)} Z`;
+ const grid=[100,75,50,25].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#26262d"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('');
+ const ticks=(W<420?[0,10,30,50]:[0,5,10,20,30,40,50]).map(t=>`<text x="${x(t)}" y="${H-6}" text-anchor="middle">${t}${W<420?'':' '}${t===50?(document.documentElement.dataset.lang==='en'?'s':'с'):''}</text>`).join('');
+ const en=document.documentElement.dataset.lang==='en';
+ cv.innerHTML=grid+`<path d="${area}" fill="#ff4d2e" opacity=".14"/><polyline points="${pts.join(' ')}" fill="none" stroke="#ff4d2e" stroke-width="2.5" stroke-linejoin="round"/>`+
+  ret.slice(1).map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="3.5" fill="#ff4d2e"/>`).join('')+
+  `<text x="${x(3)+8}" y="${y(78)-10}" style="fill:#f4f1ea;font-weight:600">78% ${en?'at 0:03':'на 0:03'}</text>`+
+  `<text x="${x(48)}" y="${y(49)-12}" text-anchor="middle" style="fill:#f4f1ea;font-weight:600">49% ${en?'at 0:48':'на 0:48'}</text>`+ticks;};
+
+const modal=document.getElementById('analyst-modal');
+document.getElementById('open-analyst').addEventListener('click',()=>{modal.classList.add('open');requestAnimationFrame(draw);});
+document.getElementById('close-analyst').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
+const ro=new ResizeObserver(draw);ro.observe(cv);
+
+const hv=document.getElementById('hv');
+const setLang=l=>{
+ document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+ document.getElementById('b-ru').setAttribute('aria-pressed',l==='ru');
+ document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+ document.title=l==='en'?'Artem Korovin · AI Video Creator':'Артем Коровин · AI Video Creator';
+ const targetSrc=l==='en'?'v/showreel_en.mp4':'v/showreel.mp4';
+ if(!hv.getAttribute('src').endsWith(targetSrc)){hv.src=targetSrc;hv.load();hv.play().catch(()=>{});}
+ const cardReel=document.querySelector('video[data-id="showreel"]');
+ if(cardReel && !cardReel.getAttribute('src').endsWith(targetSrc)){cardReel.src=targetSrc;}
+ draw();
+};
+document.getElementById('b-ru').addEventListener('click',()=>{setLang('ru');history.replaceState(null,'','#ru')});
+document.getElementById('b-en').addEventListener('click',()=>{setLang('en');history.replaceState(null,'','#en')});
+const fromHash=()=>setLang(location.hash==='#en'?'en':'ru');
+window.addEventListener('hashchange',fromHash);fromHash();
+
+hv.addEventListener('click',()=>{hv.muted=!hv.muted;if(hv.paused)hv.play().catch(()=>{});});
+const reel=document.getElementById('reel');
+const step=d=>{const c=reel.querySelector('.card');reel.scrollBy({left:d*((c?c.offsetWidth:280)+18),behavior:'smooth'});};
+document.getElementById('pv').addEventListener('click',()=>step(-1));
+document.getElementById('nx').addEventListener('click',()=>step(1));
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+reel.addEventListener('play',e=>{reel.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()});hv.pause();},true);
+}
+</script>
+</body>
+</html>
