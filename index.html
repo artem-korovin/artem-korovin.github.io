@@ -117,8 +117,8 @@ footer p{color:var(--mute)}
 
   <div class="hero">
    <div class="lead">
-    <h1 lang="ru">2 ИИ-ролика для вашего бизнеса за 2 500 ₽. Без съёмок, за 1-2 дня</h1>
-    <h1 lang="en">2 AI videos for your business for $30. No shoot, in 1-2 days</h1>
+    <h1 lang="ru">ИИ-ролик для вашего бизнеса за 2 000 ₽. Без съёмок, за 1-2 дня</h1>
+    <h1 lang="en">An AI video for your business for $50. No shoot, in 1-2 days</h1>
     <p class="sub" lang="ru">Пришлите фото товара или идею. Придумаю сценарий, сгенерирую сцены, добавлю голос за кадром, титры и звук. Вы получите вертикальное видео для Reels, Shorts, TikTok или рекламы.</p>
     <p class="sub" lang="en">Send a product photo or an idea. I write the script, generate the scenes, add voice-over, titles and sound. You get a vertical video for Reels, Shorts, TikTok or ads.</p>
     <div class="cta">
@@ -140,11 +140,11 @@ footer p{color:var(--mute)}
    </div>
 
    <div class="curve">
-    <h3 lang="ru">Что входит в 2 500 ₽</h3>
-    <h3 lang="en">What you get for $30</h3>
+    <h3 lang="ru">Что входит в 2 000 ₽</h3>
+    <h3 lang="en">What you get for $50</h3>
     <div class="spec-list">
-     <div class="spec-item"><span lang="ru">Количество</span><span lang="en">Videos</span><b lang="ru">2 ролика</b><b lang="en">2 videos</b></div>
-     <div class="spec-item"><span lang="ru">Длина</span><span lang="en">Length</span><b lang="ru">до 15 секунд каждый</b><b lang="en">up to 15 s each</b></div>
+     <div class="spec-item"><span lang="ru">Количество</span><span lang="en">Videos</span><b lang="ru">1 ролик</b><b lang="en">1 video</b></div>
+     <div class="spec-item"><span lang="ru">Длина</span><span lang="en">Length</span><b lang="ru">40-60 секунд</b><b lang="en">40-60 s</b></div>
      <div class="spec-item"><span lang="ru">Формат</span><span lang="en">Format</span><b lang="ru">вертикальный, Full HD</b><b lang="en">vertical, Full HD</b></div>
      <div class="spec-item"><span lang="ru">Звук</span><span lang="en">Sound</span><b lang="ru">голос, музыка, эффекты</b><b lang="en">voice, music, effects</b></div>
      <div class="spec-item"><span lang="ru">Титры</span><span lang="en">Titles</span><b lang="ru">в стиле бренда</b><b lang="en">in your brand style</b></div>
@@ -178,8 +178,8 @@ footer p{color:var(--mute)}
  <div class="wrap">
   <h2 lang="ru">Цены</h2><h2 lang="en">Prices</h2>
   <div class="offers" id="offers"></div>
-  <p class="terms" lang="ru">Предоплата 100%. Срок 1-2 дня: считаю от оплаты и получения материалов. Сценарий согласуем до генерации, один круг правок в цене. Оплата в рублях или USDT.</p>
-  <p class="terms" lang="en">100% prepaid. 1-2 days from payment and receipt of your materials. We agree on the script before generation, one revision round included. Payment in USDT or RUB.</p>
+  <p class="terms" lang="ru">Половина вперёд, половина после готового ролика. Срок 1-2 дня: считаю от предоплаты и получения материалов. Сценарий согласуем до генерации, один круг правок в цене. Оплата в рублях или USDT.</p>
+  <p class="terms" lang="en">50% upfront, 50% when the video is ready. 1-2 days from the upfront payment and receipt of your materials. We agree on the script before generation, one revision round included. Payment in USDT or RUB.</p>
  </div>
 </section>
 
@@ -257,17 +257,17 @@ document.getElementById('reel').innerHTML=works.map((w,i)=>`<article class="card
 
 const steps=[
  [["Фото и задача", "Photo and goal"], ["Присылаете фото товара и пару слов, кому продаете.", "You send product photos and a few words about your buyers."]],
- [["Идея", "Idea"], ["Предлагаю сюжет. Нравится, оплачиваете и начинаем.", "I suggest a story. If you like it, you pay and we start."]],
+ [["Идея", "Idea"], ["Предлагаю сюжет. Нравится, вносите половину и начинаем.", "I suggest a story. If you like it, you pay half and we start."]],
  [["Сценарий и раскадровка", "Script and storyboard"], ["Показываю, что будет в каждой сцене. Согласуем до генерации.", "You see what happens in each scene and approve it before generation."]],
  [["Производство", "Production"], ["Мой контент-завод собирает сцены, голос, звук и монтаж. Брак отсеиваю сам.", "My content pipeline builds scenes, voice, sound and edit. I weed out the bad takes."]],
- [["Готовые ролики", "Finished videos"], ["Через 1-2 дня получаете файлы. Один круг правок в цене.", "You get the files in 1-2 days. One revision round included."]]
+ [["Готовый ролик", "Finished video"], ["Через 1-2 дня ролик готов. Один круг правок в цене.", "Your video is ready in 1-2 days. One revision round included."]]
 ];
 document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><h3>${T(s[0][0],s[0][1])}</h3><p>${T(s[1][0],s[1][1])}</p></div>`).join('');
 
 const offers=[
- {hot:1,ru:['2 ИИ-ролика до 15 секунд','$30 · 2 500 ₽','Идея, сценарий, генерация сцен, голос за кадром, титры, звук и монтаж.'],en:['2 AI videos up to 15 seconds','$30','Idea, script, generated scenes, voice-over, titles, sound and edit.']},
- {hot:0,ru:['Серия на потоке','по объёму','Один герой и стиль, новые сюжеты каждую неделю. Цену считаю после первых двух роликов.'],en:['Ongoing series','by volume','One hero and style, new stories every week. Priced after the first two videos.']},
- {hot:0,ru:['Ручной монтаж','от 300 ₽','Простые склейки, ролик 1-2 минуты: от 300 ₽. С анимацией, титрами и музыкой, ролик до 60 секунд: 2 500 ₽.'],en:['Manual editing','from $4','Simple cuts, a 1-2 minute video: from $4. With animation, titles and music, up to 60 seconds: $30.']}
+ {hot:1,ru:['1 ИИ-ролик на 40-60 секунд','2 000 ₽','Идея, сценарий, генерация сцен, голос за кадром, титры, звук и монтаж.'],en:['1 AI video, 40-60 seconds','$50','Idea, script, generated scenes, voice-over, titles, sound and edit.']},
+ {hot:0,ru:['Серия на потоке','по объёму','Один герой и стиль, новые сюжеты каждую неделю. Цену считаю после первого ролика.'],en:['Ongoing series','by volume','One hero and style, new stories every week. Priced after the first video.']},
+ {hot:0,ru:['Ручной монтаж','от 300 ₽','Простые склейки, ролик 1-2 минуты: от 300 ₽. С анимацией, титрами и музыкой, ролик до 60 секунд: 2 000 ₽.'],en:['Manual editing','from $4','Simple cuts, a 1-2 minute video: from $4. With animation, titles and music, up to 60 seconds: $50.']}
 ];
 if(partner.name&&(partner.tg||partner.kwork)){
  const box=document.getElementById('partner');box.hidden=false;box.style.cssText='display:flex;flex-direction:column;gap:6px;margin-top:10px';
